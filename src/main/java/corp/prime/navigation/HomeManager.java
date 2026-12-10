@@ -60,16 +60,26 @@ public final class HomeManager {
     public Result teleport(Player player, String rawName) {
         String name = normalize(rawName);
         if (name == null) return Result.INVALID;
-        String path = player.getUniqueId() + "." + name;
-        if (!data.contains(path)) return Result.NOT_FOUND;
-        World world = Bukkit.getWorld(data.getString(path + ".world", ""));
-        if (world == null) return Result.WORLD;
-        Location destination = new Location(world,
-                data.getDouble(path + ".x"), data.getDouble(path + ".y"), data.getDouble(path + ".z"),
-                (float) data.getDouble(path + ".yaw"), (float) data.getDouble(path + ".pitch"));
+        Location destination = getLocation(player, name);
+        if (destination == null) {
+            String path = player.getUniqueId() + "." + name;
+            return data.contains(path) ? Result.WORLD : Result.NOT_FOUND;
+        }
         if (plugin.getConfig().getBoolean("teleport.prevent-unsafe-destinations", true)
                 && !isSafe(destination)) return Result.UNSAFE;
         return player.teleport(destination) ? Result.SUCCESS : Result.ERROR;
+    }
+
+    public Location getLocation(Player player, String rawName) {
+        String name = normalize(rawName);
+        if (name == null) return null;
+        String path = player.getUniqueId() + "." + name;
+        if (!data.contains(path)) return null;
+        World world = Bukkit.getWorld(data.getString(path + ".world", ""));
+        if (world == null) return null;
+        return new Location(world, data.getDouble(path + ".x"), data.getDouble(path + ".y"),
+                data.getDouble(path + ".z"), (float) data.getDouble(path + ".yaw"),
+                (float) data.getDouble(path + ".pitch"));
     }
 
     public List<String> list(Player player) {
