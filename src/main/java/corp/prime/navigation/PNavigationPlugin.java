@@ -56,7 +56,7 @@ public final class PNavigationPlugin extends JavaPlugin {
             Class<?> providerType = Class.forName(
                     "corp.prime.navigation.PrimeApiNavigationProvider", true, getClassLoader());
             Object provider = providerType.getConstructor(PNavigationPlugin.class).newInstance(this);
-            Method register = getServer().getServicesManager().getClass().getMethod(
+            Method register = org.bukkit.plugin.ServicesManager.class.getMethod(
                     "register", Class.class, Object.class,
                     org.bukkit.plugin.Plugin.class, ServicePriority.class);
             register.invoke(getServer().getServicesManager(), serviceType, provider, this, ServicePriority.Normal);
