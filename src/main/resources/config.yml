@@ -1,4 +1,4 @@
-# PNAV (P-NAVIGATION) configuration
+# PRIME Navigation (NAVI) configuration
 settings:
   language: ru
   debug: false
@@ -10,4 +10,4 @@ teleport:
   prevent-unsafe-destinations: true
 
 messages:
-  prefix: "<#75DFFF><bold>PNAV</bold></#75DFFF> <dark_gray>»</dark_gray>"
+  prefix: "<#75DFFF><bold>NAVI</bold></#75DFFF> <dark_gray>»</dark_gray>"
