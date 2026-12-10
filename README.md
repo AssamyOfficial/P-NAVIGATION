@@ -60,3 +60,12 @@ PRIME Navigation works without PrimeX, PrimeMenu, or PrimeAPI. When PrimeX is in
 - Telegram: https://t.me/pro100_3abei
 - Discord: https://discord.gg/hy5MCU4pa
 - Discord username: `assamy_`
+
+
+## PrimeAPI integration
+
+When PrimeAPI is installed, NAVI registers itself as the `NavigationService` provider with provider ID `P-NAVIGATION`. The integration exposes homes and warps to compatible PRIME plugins and routes supported operations through NAVI's existing managers, preserving its permission checks and destination-safety validation.
+
+PrimeAPI remains optional: without it, NAVI starts normally and all native commands continue to work. The API is a `provided` dependency and is not bundled into the NAVI JAR.
+
+Supported service actions: set, teleport and delete homes; set, teleport and delete warps. Spawn, back, random teleport and player-request actions are not implemented by NAVI yet.
