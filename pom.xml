@@ -5,8 +5,8 @@
     <artifactId>p-navigation</artifactId>
     <version>1.0.2</version>
     <packaging>jar</packaging>
-    <name>PNAV (P-NAVIGATION)</name>
-    <description>PNAV standalone navigation and teleportation management for Minecraft servers.</description>
+    <name>PRIME Navigation (NAVI)</name>
+    <description>PRIME Navigation — standalone navigation and teleportation management for Minecraft servers. Short name: NAVI.</description>
     <properties>
         <java.version>21</java.version>
         <paper.version>1.20.6-R0.1-SNAPSHOT</paper.version>
