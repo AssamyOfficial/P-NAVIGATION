@@ -2,8 +2,10 @@ package corp.prime.navigation;
 
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.lang.reflect.Method;
 import java.util.Objects;
 
 public final class PNavigationPlugin extends JavaPlugin {
@@ -26,16 +28,44 @@ public final class PNavigationPlugin extends JavaPlugin {
             command.setExecutor(handler);
             command.setTabCompleter(handler);
         }
-        getLogger().info("PNAV " + getDescription().getVersion() + " enabled. Homes and warps modules ready.");
+        registerPrimeApiProvider();
+        getLogger().info("PRIME Navigation (NAVI) " + getDescription().getVersion()
+                + " enabled. Homes and warps modules ready.");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("PNAV disabled.");
+        getServer().getServicesManager().unregisterAll(this);
+        getLogger().info("NAVI disabled.");
     }
 
     public HomeManager homeManager() { return homeManager; }
     public WarpManager warpManager() { return warpManager; }
+
+    private void registerPrimeApiProvider() {
+        var primeApi = getServer().getPluginManager().getPlugin("PrimeAPI");
+        if (primeApi == null || !primeApi.isEnabled()) {
+            getLogger().info("PrimeAPI not found; NAVI is running in standalone mode.");
+            return;
+        }
+
+        try {
+            ClassLoader apiLoader = primeApi.getClass().getClassLoader();
+            Class<?> serviceType = Class.forName(
+                    "corp.prime.api.navigation.NavigationService", true, apiLoader);
+            Class<?> providerType = Class.forName(
+                    "corp.prime.navigation.PrimeApiNavigationProvider", true, getClassLoader());
+            Object provider = providerType.getConstructor(PNavigationPlugin.class).newInstance(this);
+            Method register = getServer().getServicesManager().getClass().getMethod(
+                    "register", Class.class, Object.class,
+                    org.bukkit.plugin.Plugin.class, ServicePriority.class);
+            register.invoke(getServer().getServicesManager(), serviceType, provider, this, ServicePriority.Normal);
+            getLogger().info("PrimeAPI NavigationService registered (provider: P-NAVIGATION).");
+        } catch (ReflectiveOperationException | LinkageError exception) {
+            getLogger().severe("Could not register PrimeAPI NavigationService: " + exception.getMessage());
+            getLogger().warning("NAVI remains available through its standalone commands.");
+        }
+    }
 
     private void registerNavigationPermissions() {
         var manager = getServer().getPluginManager();
