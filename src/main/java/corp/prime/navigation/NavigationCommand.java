@@ -15,7 +15,7 @@ public final class NavigationCommand implements CommandExecutor, TabCompleter {
 
     private void message(CommandSender sender, String body) {
         String prefix = plugin.getConfig().getString("messages.prefix",
-                "<#75DFFF><bold>PNAV</bold></#75DFFF> <dark_gray>»</dark_gray>");
+                "<#75DFFF><bold>NAVI</bold></#75DFFF> <dark_gray>»</dark_gray>");
         sender.sendMessage(plugin.getMiniMessage().deserialize(prefix + " " + body));
     }
 
@@ -60,7 +60,7 @@ public final class NavigationCommand implements CommandExecutor, TabCompleter {
 
         if (cmd.equals("pnav")) {
             if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
-                message(sender, "<#75DFFF><bold>PNAV</bold> <gray>• Команды навигации");
+                message(sender, "<#75DFFF><bold>PRIME NAVIGATION</bold> <gray>• NAVI");
                 message(sender, "<aqua>/sethome [имя] <dark_gray>— <gray>сохранить дом");
                 message(sender, "<aqua>/home [имя] <dark_gray>— <gray>телепортироваться домой");
                 message(sender, "<aqua>/homes <dark_gray>— <gray>список домов");
@@ -69,7 +69,7 @@ public final class NavigationCommand implements CommandExecutor, TabCompleter {
                 message(sender, "<aqua>/warp <имя> <dark_gray>— <gray>телепортироваться на варп");
                 message(sender, "<aqua>/warps <dark_gray>— <gray>список варпов");
                 message(sender, "<aqua>/delwarp <имя> <dark_gray>— <gray>удалить варп");
-                message(sender, "<dark_gray>Краткое название P-NAVIGATION — PNAV.");
+                message(sender, "<dark_gray>Полное название: PRIME Navigation. Краткое название: NAVI.");
                 return true;
             }
             if (args.length == 1 && args[0].equalsIgnoreCase("version")) {
@@ -173,11 +173,18 @@ public final class NavigationCommand implements CommandExecutor, TabCompleter {
         String prefix = args[0].toLowerCase(Locale.ROOT);
         if (cmd.equals("pnav")) return List.of("help", "version").stream().filter(s -> s.startsWith(prefix)).toList();
         if (!(sender instanceof Player player)) return List.of();
-        if (cmd.equals("sethome")) return List.of("home").stream().filter(s -> s.startsWith(prefix)).toList();
-        if (cmd.equals("home") || cmd.equals("delhome")) {
+        if (cmd.equals("sethome") && player.hasPermission("prime.navigation.home.set")) {
             return plugin.homeManager().list(player).stream().filter(s -> s.startsWith(prefix)).toList();
         }
-        if (cmd.equals("warp") || cmd.equals("delwarp")) {
+        if ((cmd.equals("home") && player.hasPermission("prime.navigation.home.teleport"))
+                || (cmd.equals("delhome") && player.hasPermission("prime.navigation.home.delete"))) {
+            return plugin.homeManager().list(player).stream().filter(s -> s.startsWith(prefix)).toList();
+        }
+        if (cmd.equals("setwarp") && player.hasPermission("prime.navigation.warp.set")) {
+            return plugin.warpManager().list().stream().filter(s -> s.startsWith(prefix)).toList();
+        }
+        if ((cmd.equals("warp") && player.hasPermission("prime.navigation.warp.teleport"))
+                || (cmd.equals("delwarp") && player.hasPermission("prime.navigation.warp.delete"))) {
             return plugin.warpManager().list().stream().filter(s -> s.startsWith(prefix)).toList();
         }
         return List.of();
