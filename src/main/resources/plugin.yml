@@ -3,13 +3,13 @@ version: '1.0.2'
 main: corp.prime.navigation.PNavigationPlugin
 api-version: '1.20.6'
 author: PrimeDev
-description: PNAV standalone navigation and teleportation management.
+description: PRIME Navigation (NAVI) standalone navigation and teleportation management.
 
 commands:
   pnav:
     description: PNAV help and version
-    usage: /pnav [help|version]
-    aliases: [p-navigation]
+    usage: /navi [help|version]
+    aliases: [navi, navigation, p-navigation]
   sethome:
     description: Save your current location as a home
     usage: /sethome [name]
