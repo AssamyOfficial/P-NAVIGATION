@@ -4,6 +4,7 @@
 
 ### Added
 - Added public server warps with `/setwarp`, `/warp`, `/warps`, and `/delwarp`.
+- Added collision-safe aliases `/psetwarp`, `/pwarp`, `/pwarps`, and `/pdelwarp` for servers where another plugin already owns common warp command labels.
 - Added persistent global warp storage in `plugins/P-NAVIGATION/warps.yml`.
 - Added safe-destination validation before warp teleportation.
 - Added warp permissions and tab completion.
