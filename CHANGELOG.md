@@ -1,5 +1,13 @@
 # Changelog
 
+## Branding update — PRIME Navigation (NAVI)
+
+- Full product name: **PRIME Navigation**.
+- Short name: **NAVI**.
+- Preserved `P-NAVIGATION` as the technical plugin/repository identifier.
+- Added `/navi` and `/navigation` aliases while keeping `/pnav` and `/p-navigation` compatibility.
+- Updated the in-game prefix and product documentation to use NAVI.
+
 ## [1.0.2] — Warps and PNAV identity
 
 ### Added
@@ -8,7 +16,7 @@
 - Added persistent global warp storage in `plugins/P-NAVIGATION/warps.yml`.
 - Added safe-destination validation before warp teleportation.
 - Added warp permissions and tab completion.
-- Added `/pnav` help/version command and the short product name **PNAV**.
+- Added `/pnav` help/version command and the short product name **NAVI**.
 
 ### Improved
 - Updated in-game prefix and documentation to use PNAV as the short brand while preserving P-NAVIGATION as the plugin identity.
