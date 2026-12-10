@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.2] — Warps and PNAV identity
+
+### Added
+- Added public server warps with `/setwarp`, `/warp`, `/warps`, and `/delwarp`.
+- Added persistent global warp storage in `plugins/P-NAVIGATION/warps.yml`.
+- Added safe-destination validation before warp teleportation.
+- Added warp permissions and tab completion.
+- Added `/pnav` help/version command and the short product name **PNAV**.
+
+### Improved
+- Updated in-game prefix and documentation to use PNAV as the short brand while preserving P-NAVIGATION as the plugin identity.
+
+### Compatibility
+- Java 21, Paper API 1.20.6 baseline.
+- Standalone operation; PrimeX, PrimeMenu, and PrimeAPI are not required.
+
 ## [1.0.1] — Homes module
 
 ### Added
