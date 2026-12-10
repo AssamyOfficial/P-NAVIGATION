@@ -16,10 +16,11 @@ It implements the same public navigation specification as the built-in navigatio
 
 P-NAVIGATION does not depend on PrimeX and must not disable its standalone functionality merely because PrimeX is absent.
 
-## Planned feature areas
+## Feature areas and parity
 
-Both implementations must reach feature parity for:
-- Homes: set, list, teleport to, and delete personal homes.
+**Implemented in 1.0.1:** personal homes — set, list, teleport to, and delete. Home data is stored by player UUID, with configurable limits and destination safety checks.
+
+Both implementations must reach feature parity for the remaining features:
 - Warps: create, list, teleport to, and delete server warps.
 - Player teleport requests: request, accept, deny, and timeout handling.
 - Spawn: configurable server spawn and safe return.
