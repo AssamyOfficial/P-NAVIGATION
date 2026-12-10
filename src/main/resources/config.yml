@@ -1,10 +1,13 @@
 # P-NAVIGATION configuration
-# All navigation features will remain independently configurable.
-
 settings:
   language: ru
   debug: false
 
+homes:
+  max-per-player: 3
+
 teleport:
-  # Safety checks and feature-specific options will be added with each feature.
   prevent-unsafe-destinations: true
+
+messages:
+  prefix: "<#75DFFF><bold>P-NAVIGATION</bold></#75DFFF> <dark_gray>»</dark_gray>"

@@ -1,6 +1,37 @@
 name: P-NAVIGATION
-version: '1.0.0'
+version: '1.0.1'
 main: corp.prime.navigation.PNavigationPlugin
 api-version: '1.20.6'
 author: PrimeDev
 description: Standalone navigation and teleportation management.
+
+commands:
+  sethome:
+    description: Save your current location as a home
+    usage: /sethome [name]
+  home:
+    description: Teleport to one of your homes
+    usage: /home [name]
+  delhome:
+    description: Delete one of your homes
+    usage: /delhome <name>
+  homes:
+    description: List your saved homes
+    usage: /homes
+
+permissions:
+  prime.navigation.home.set:
+    description: Save personal homes
+    default: true
+  prime.navigation.home.teleport:
+    description: Teleport to personal homes
+    default: true
+  prime.navigation.home.delete:
+    description: Delete personal homes
+    default: true
+  prime.navigation.home.list:
+    description: List personal homes
+    default: true
+  prime.navigation.home.bypass.limit:
+    description: Bypass personal home limit
+    default: op
