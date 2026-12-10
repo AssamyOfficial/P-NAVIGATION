@@ -1,0 +1,6 @@
+name: P-NAVIGATION
+version: '1.0.0'
+main: corp.prime.navigation.PNavigationPlugin
+api-version: '1.20.6'
+author: PrimeDev
+description: Standalone navigation and teleportation management.
