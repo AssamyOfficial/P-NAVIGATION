@@ -18,20 +18,3 @@ commands:
   homes:
     description: List your saved homes
     usage: /homes
-
-permissions:
-  prime.navigation.home.set:
-    description: Save personal homes
-    default: true
-  prime.navigation.home.teleport:
-    description: Teleport to personal homes
-    default: true
-  prime.navigation.home.delete:
-    description: Delete personal homes
-    default: true
-  prime.navigation.home.list:
-    description: List personal homes
-    default: true
-  prime.navigation.home.bypass.limit:
-    description: Bypass personal home limit
-    default: op
