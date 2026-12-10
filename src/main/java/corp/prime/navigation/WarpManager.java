@@ -50,15 +50,23 @@ public final class WarpManager {
     public Result teleport(Player player, String rawName) {
         String name = normalize(rawName);
         if (name == null) return Result.INVALID;
-        if (!data.contains(name)) return Result.NOT_FOUND;
-        World world = Bukkit.getWorld(data.getString(name + ".world", ""));
-        if (world == null) return Result.WORLD;
-        Location destination = new Location(world,
-                data.getDouble(name + ".x"), data.getDouble(name + ".y"), data.getDouble(name + ".z"),
-                (float) data.getDouble(name + ".yaw"), (float) data.getDouble(name + ".pitch"));
+        Location destination = getLocation(name);
+        if (destination == null) {
+            return data.contains(name) ? Result.WORLD : Result.NOT_FOUND;
+        }
         if (plugin.getConfig().getBoolean("teleport.prevent-unsafe-destinations", true)
                 && !isSafe(destination)) return Result.UNSAFE;
         return player.teleport(destination) ? Result.SUCCESS : Result.ERROR;
+    }
+
+    public Location getLocation(String rawName) {
+        String name = normalize(rawName);
+        if (name == null || !data.contains(name)) return null;
+        World world = Bukkit.getWorld(data.getString(name + ".world", ""));
+        if (world == null) return null;
+        return new Location(world, data.getDouble(name + ".x"), data.getDouble(name + ".y"),
+                data.getDouble(name + ".z"), (float) data.getDouble(name + ".yaw"),
+                (float) data.getDouble(name + ".pitch"));
     }
 
     public List<String> list() {
