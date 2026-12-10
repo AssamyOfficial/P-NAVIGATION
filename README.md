@@ -1,15 +1,42 @@
-# P-NAVIGATION 1.0.1
+# PNAV 1.0.2
 
-**P-NAVIGATION** is the standalone navigation plugin for the PRIME ecosystem, developed by PrimeDev.
+**PNAV (P-NAVIGATION)** is the standalone navigation plugin for the PRIME ecosystem, developed by PrimeDev. PNAV is the short product name; the plugin/repository identity remains P-NAVIGATION.
 
 ## Current features
 
+### Homes
 - `/sethome [name]` — save your current location (default name: `home`).
 - `/home [name]` — teleport to a saved home; with no argument, teleports if you have one home or lists choices.
 - `/homes` — list saved homes.
 - `/delhome <name>` — delete a saved home.
 - Persistent UUID-based storage in `plugins/P-NAVIGATION/homes.yml`.
 - Configurable home limit and safe-destination checks.
+
+### Warps
+- `/setwarp <name>` — create or update a public server warp at your current location.
+- `/warp <name>` — teleport to a server warp; with no argument, show the warp list.
+- `/warps` — list all public server warps.
+- `/delwarp <name>` — delete a server warp.
+- Persistent global storage in `plugins/P-NAVIGATION/warps.yml`.
+- Safe-destination checks are applied before teleportation.
+
+### Plugin information
+- `/pnav` or `/p-navigation` — show PNAV commands.
+- `/pnav version` — show the installed version.
+
+## Permissions
+
+| Permission | Default | Purpose |
+|---|---|---|
+| `prime.navigation.home.set` | Everyone | Save a home |
+| `prime.navigation.home.teleport` | Everyone | Teleport home |
+| `prime.navigation.home.delete` | Everyone | Delete own home |
+| `prime.navigation.home.list` | Everyone | List own homes |
+| `prime.navigation.home.bypass.limit` | OP | Bypass home limit |
+| `prime.navigation.warp.set` | OP | Create/update warps |
+| `prime.navigation.warp.teleport` | Everyone | Use warps |
+| `prime.navigation.warp.delete` | OP | Delete warps |
+| `prime.navigation.warp.list` | Everyone | List warps |
 
 ## Requirements
 
@@ -23,9 +50,9 @@
 mvn -B -ntp clean verify
 ```
 
-JAR: `target/p-navigation-1.0.1.jar`
+JAR: `target/p-navigation-1.0.2.jar`
 
-P-NAVIGATION works without PrimeX, PrimeMenu, or PrimeAPI. When PrimeX is installed alongside P-NAVIGATION, PrimeX routes its home commands to this specialist provider to avoid a second home store.
+PNAV works without PrimeX, PrimeMenu, or PrimeAPI. When PrimeX is installed alongside PNAV, PrimeX routes navigation commands to this specialist provider to avoid a second navigation store.
 
 ## PrimeDev
 
