@@ -1,0 +1,10 @@
+# P-NAVIGATION configuration
+# All navigation features will remain independently configurable.
+
+settings:
+  language: ru
+  debug: false
+
+teleport:
+  # Safety checks and feature-specific options will be added with each feature.
+  prevent-unsafe-destinations: true
