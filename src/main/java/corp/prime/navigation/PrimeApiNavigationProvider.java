@@ -35,12 +35,18 @@ public final class PrimeApiNavigationProvider implements NavigationService {
         }
 
         return switch (action) {
-            case SET_HOME -> homeResult(plugin.homeManager().set(actor, argument), "home.set");
-            case TELEPORT_HOME -> homeResult(plugin.homeManager().teleport(actor, argument), "home.teleport");
-            case DELETE_HOME -> homeResult(plugin.homeManager().delete(actor, argument), "home.delete");
-            case SET_WARP -> warpResult(plugin.warpManager().set(actor, argument), "warp.set");
-            case TELEPORT_WARP -> warpResult(plugin.warpManager().teleport(actor, argument), "warp.teleport");
-            case DELETE_WARP -> warpResult(plugin.warpManager().delete(argument), "warp.delete");
+            case SET_HOME -> actor.hasPermission("prime.navigation.home.set")
+                    ? homeResult(plugin.homeManager().set(actor, argument), "home.set") : noPermission();
+            case TELEPORT_HOME -> actor.hasPermission("prime.navigation.home.teleport")
+                    ? homeResult(plugin.homeManager().teleport(actor, argument), "home.teleport") : noPermission();
+            case DELETE_HOME -> actor.hasPermission("prime.navigation.home.delete")
+                    ? homeResult(plugin.homeManager().delete(actor, argument), "home.delete") : noPermission();
+            case SET_WARP -> actor.hasPermission("prime.navigation.warp.set")
+                    ? warpResult(plugin.warpManager().set(actor, argument), "warp.set") : noPermission();
+            case TELEPORT_WARP -> actor.hasPermission("prime.navigation.warp.teleport")
+                    ? warpResult(plugin.warpManager().teleport(actor, argument), "warp.teleport") : noPermission();
+            case DELETE_WARP -> actor.hasPermission("prime.navigation.warp.delete")
+                    ? warpResult(plugin.warpManager().delete(argument), "warp.delete") : noPermission();
             default -> NavigationResult.failure(
                     NavigationStatus.PROVIDER_UNAVAILABLE, "navigation.action.unsupported");
         };
@@ -74,6 +80,10 @@ public final class PrimeApiNavigationProvider implements NavigationService {
     private NavigationEntry toEntry(NavigationEntryType type, String name, Location location) {
         return new NavigationEntry(type, name, location.getWorld().getName(),
                 location.getX(), location.getY(), location.getZ());
+    }
+
+    private NavigationResult noPermission() {
+        return NavigationResult.failure(NavigationStatus.NO_PERMISSION, "navigation.no_permission");
     }
 
     private NavigationResult homeResult(HomeManager.Result result, String operation) {
