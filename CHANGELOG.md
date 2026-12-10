@@ -1,3 +1,10 @@
+## 1.0.2 — PrimeAPI integration
+
+- Added optional PrimeAPI NavigationService provider registration.
+- Exposed homes and warps through the shared PRIME navigation contract.
+- Enforced NAVI permissions and destination safety for API-triggered operations.
+- Kept PrimeAPI optional; standalone operation remains supported.
+
 # Changelog
 
 ## Branding update — PRIME Navigation (NAVI)
