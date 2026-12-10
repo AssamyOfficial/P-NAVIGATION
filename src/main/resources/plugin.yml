@@ -1,11 +1,15 @@
 name: P-NAVIGATION
-version: '1.0.1'
+version: '1.0.2'
 main: corp.prime.navigation.PNavigationPlugin
 api-version: '1.20.6'
 author: PrimeDev
-description: Standalone navigation and teleportation management.
+description: PNAV standalone navigation and teleportation management.
 
 commands:
+  pnav:
+    description: PNAV help and version
+    usage: /pnav [help|version]
+    aliases: [p-navigation]
   sethome:
     description: Save your current location as a home
     usage: /sethome [name]
@@ -18,3 +22,15 @@ commands:
   homes:
     description: List your saved homes
     usage: /homes
+  setwarp:
+    description: Create or update a server warp
+    usage: /setwarp <name>
+  warp:
+    description: Teleport to a server warp
+    usage: /warp <name>
+  delwarp:
+    description: Delete a server warp
+    usage: /delwarp <name>
+  warps:
+    description: List server warps
+    usage: /warps
