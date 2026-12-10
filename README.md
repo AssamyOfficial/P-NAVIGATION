@@ -13,12 +13,12 @@
 - Configurable home limit and safe-destination checks.
 
 ### Warps
-- `/setwarp <name>` — create or update a public server warp at your current location.
-- `/warp <name>` — teleport to a server warp; with no argument, show the warp list.
-- `/warps` — list all public server warps.
-- `/delwarp <name>` — delete a server warp.
+- `/setwarp <name>` (alias `/psetwarp`) — create or update a public server warp at your current location.
+- `/warp <name>` (alias `/pwarp`) — teleport to a server warp; with no argument, show the warp list.
+- `/warps` (alias `/pwarps`) — list all public server warps.
+- `/delwarp <name>` (alias `/pdelwarp`) — delete a server warp.
 - Persistent global storage in `plugins/P-NAVIGATION/warps.yml`.
-- Safe-destination checks are applied before teleportation.
+- Safe-destination checks are applied before teleportation. The `p` aliases are available as collision-safe alternatives when another plugin already owns a common command label.
 
 ### Plugin information
 - `/pnav` or `/p-navigation` — show PNAV commands.
