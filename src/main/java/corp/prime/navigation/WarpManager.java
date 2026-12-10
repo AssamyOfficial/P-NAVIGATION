@@ -3,7 +3,6 @@ package corp.prime.navigation;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
@@ -30,14 +29,13 @@ public final class WarpManager {
         String name = normalize(rawName);
         if (name == null) return Result.INVALID;
         Location location = player.getLocation();
-        String path = name;
-        data.set(path + ".world", location.getWorld().getName());
-        data.set(path + ".x", location.getX());
-        data.set(path + ".y", location.getY());
-        data.set(path + ".z", location.getZ());
-        data.set(path + ".yaw", location.getYaw());
-        data.set(path + ".pitch", location.getPitch());
-        data.set(path + ".created-by", player.getUniqueId().toString());
+        data.set(name + ".world", location.getWorld().getName());
+        data.set(name + ".x", location.getX());
+        data.set(name + ".y", location.getY());
+        data.set(name + ".z", location.getZ());
+        data.set(name + ".yaw", location.getYaw());
+        data.set(name + ".pitch", location.getPitch());
+        data.set(name + ".created-by", player.getUniqueId().toString());
         return save() ? Result.SUCCESS : Result.ERROR;
     }
 
@@ -53,8 +51,7 @@ public final class WarpManager {
         String name = normalize(rawName);
         if (name == null) return Result.INVALID;
         if (!data.contains(name)) return Result.NOT_FOUND;
-        String worldName = data.getString(name + ".world", "");
-        World world = Bukkit.getWorld(worldName);
+        World world = Bukkit.getWorld(data.getString(name + ".world", ""));
         if (world == null) return Result.WORLD;
         Location destination = new Location(world,
                 data.getDouble(name + ".x"), data.getDouble(name + ".y"), data.getDouble(name + ".z"),
@@ -65,9 +62,7 @@ public final class WarpManager {
     }
 
     public List<String> list() {
-        ConfigurationSection section = data.getConfigurationSection("");
-        if (section == null) return List.of();
-        return section.getKeys(false).stream().sorted(String.CASE_INSENSITIVE_ORDER).toList();
+        return data.getKeys(false).stream().sorted(String.CASE_INSENSITIVE_ORDER).toList();
     }
 
     private boolean isSafe(Location location) {
