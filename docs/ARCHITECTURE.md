@@ -2,9 +2,23 @@
 
 ## Product responsibility
 
-P-NAVIGATION is the authoritative owner of navigation and teleportation behavior. It must remain fully usable without PrimeMenu or PrimeAPI.
+P-NAVIGATION is the standalone specialist navigation plugin for the PRIME ecosystem. It must remain fully usable without PrimeX, PrimeMenu, or PrimeAPI.
 
-Planned feature areas:
+It implements the same public navigation specification as the built-in navigation module in PrimeX. The two implementations must provide equivalent behavior and compatible data semantics.
+
+## Provider selection and PrimeX coexistence
+
+- P-NAVIGATION is the preferred active navigation provider when it is installed and successfully initialized.
+- PrimeX contains its own complete navigation implementation and acts as the fallback provider when P-NAVIGATION is absent.
+- When both plugins are installed, only one provider may execute navigation operations or own the active navigation state. PrimeX must delegate to P-NAVIGATION rather than run a competing implementation.
+- Commands exposed by either plugin must route to the active provider. Duplicate command labels must not result in different data stores or different behavior.
+- Provider registration must be removed on disable. If the active provider disappears, a remaining provider may take over only after it has safely initialized and loaded compatible data.
+
+P-NAVIGATION does not depend on PrimeX and must not disable its standalone functionality merely because PrimeX is absent.
+
+## Planned feature areas
+
+Both implementations must reach feature parity for:
 - Homes: set, list, teleport to, and delete personal homes.
 - Warps: create, list, teleport to, and delete server warps.
 - Player teleport requests: request, accept, deny, and timeout handling.
@@ -12,19 +26,20 @@ Planned feature areas:
 - Back: return to a valid previous location after supported teleports/deaths.
 - Random teleport: configurable world/border/range and safe-location search.
 - Permissions, per-player limits, cooldowns, warmups, bypasses, and destination restrictions.
+- Persistent storage, migration/versioning, and recovery from invalid data.
 
 ## Ownership boundaries
 
-- This plugin validates and executes every navigation action.
+- The active navigation provider validates and executes every navigation action.
 - PrimeMenu may present buttons and collect player intent, but must never implement teleportation itself.
-- PrimeMenu communicates through a documented optional PrimeAPI navigation contract when one is available.
-- If PrimeMenu or PrimeAPI is absent, commands and P-NAVIGATION's own interfaces continue to work.
+- PrimeMenu communicates through the optional PrimeAPI navigation contract when available.
+- If PrimeMenu or PrimeAPI is absent, P-NAVIGATION commands and standalone interfaces continue to work.
 - Third-party integrations must be optional and isolated behind adapters.
 
 ## Safety and reliability
 
 - Validate world availability, destination safety, player state, permissions, cooldowns, and configured restrictions before teleporting.
-- Never trust a GUI action as authorization; validate every request again in P-NAVIGATION.
+- Never trust a GUI action as authorization; validate every request again in the active provider.
 - Cancel pending requests and tasks when players disconnect or the plugin disables.
 - Persist player/server data safely and handle corrupt or outdated data with actionable diagnostics.
 - Do not claim Folia support until all scheduling and world/player access are region-safe and tested on Folia.
@@ -32,8 +47,8 @@ Planned feature areas:
 ## Development sequence
 
 1. Establish lifecycle, configuration, logging, CI, and docs.
-2. Define a small stable navigation service contract in PrimeAPI before GUI integration.
-3. Implement and test the core command/service layer.
-4. Add persistent homes/warps and request workflows.
-5. Add spawn/back/RTP and safety restrictions.
-6. Integrate PrimeMenu as an optional presentation layer.
+2. Agree on the shared navigation specification and stable PrimeAPI service contract.
+3. Implement the standalone provider, command routing, and persistent homes.
+4. Implement the remaining navigation features with parity against PrimeX.
+5. Integrate PrimeMenu as an optional presentation layer.
+6. Test both plugin load orders, provider handover, duplicate command labels, data compatibility, permissions, and missing optional dependencies.
