@@ -1,6 +1,6 @@
-# PNAV 1.0.2
+# PRIME Navigation (NAVI) 1.0.2
 
-**PNAV (P-NAVIGATION)** is the standalone navigation plugin for the PRIME ecosystem, developed by PrimeDev. PNAV is the short product name; the plugin/repository identity remains P-NAVIGATION.
+**PRIME Navigation** is the full product name of the standalone navigation plugin for the PRIME ecosystem, developed by PrimeDev. **NAVI** is its short name used in-game and in messages. `P-NAVIGATION` remains the technical plugin/repository identifier for compatibility.
 
 ## Current features
 
@@ -21,7 +21,7 @@
 - Safe-destination checks are applied before teleportation. The `p` aliases are available as collision-safe alternatives when another plugin already owns a common command label.
 
 ### Plugin information
-- `/pnav` or `/p-navigation` — show PNAV commands.
+- `/navi`, `/navigation`, `/pnav`, or `/p-navigation` — show PRIME Navigation commands.
 - `/pnav version` — show the installed version.
 
 ## Permissions
@@ -52,7 +52,7 @@ mvn -B -ntp clean verify
 
 JAR: `target/p-navigation-1.0.2.jar`
 
-PNAV works without PrimeX, PrimeMenu, or PrimeAPI. When PrimeX is installed alongside PNAV, PrimeX routes navigation commands to this specialist provider to avoid a second navigation store.
+PRIME Navigation works without PrimeX, PrimeMenu, or PrimeAPI. When PrimeX is installed alongside PNAV, PrimeX routes navigation commands to this specialist provider to avoid a second navigation store.
 
 ## PrimeDev
 
